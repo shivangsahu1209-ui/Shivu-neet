@@ -1,0 +1,2403 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Shivu — NEET 2027 Command Center</title>
+
+  <!-- Relative PWA Tags for GitHub Pages Subfolder Compatibility -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="theme-color" content="#06090F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shivu" />
+
+  <style>
+    /* =========================================================================
+       TACTICAL OLED MEDICAL-TECH DESIGN SYSTEM (100% OFFLINE INLINE CSS)
+    ========================================================================= */
+    :root {
+      --bg-outer: #030508;
+      --bg-obsidian: #06090F;
+      --bg-card: rgba(12, 18, 30, 0.88);
+      --bg-card-solid: #0C121E;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-emerald: rgba(16, 185, 129, 0.34);
+
+      --emerald: #10B981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --cyan: #06B6D4;
+      --cyan-dim: rgba(6, 182, 212, 0.14);
+      --amber: #F59E0B;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --rose: #F43F5E;
+      --rose-dim: rgba(244, 63, 94, 0.14);
+      --gold: #FBBF24;
+      --gold-dim: rgba(251, 191, 36, 0.14);
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #64748B;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 12% 4%, rgba(16, 185, 129, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(6, 182, 212, 0.08) 0%, transparent 38%),
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 520px) {
+      .app-shell {
+        margin: 14px 0;
+        min-height: calc(100vh - 28px);
+        border-radius: 28px;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.08),
+          0 28px 90px -20px rgba(0, 0, 0, 0.95),
+          0 0 60px -25px rgba(16, 185, 129, 0.14);
+      }
+    }
+
+    /* Sticky Glass Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      background: rgba(6, 9, 15, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      line-height: 1;
+    }
+
+    .brand-badge {
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: var(--emerald-dim);
+      border: 1px solid var(--border-emerald);
+      color: var(--emerald);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .status-pill.offline .status-dot {
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+    }
+
+    .status-pill.offline {
+      color: var(--amber);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .install-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-emerald);
+      background: var(--emerald);
+      color: #04100C;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .install-btn.visible {
+      display: inline-flex;
+    }
+
+    .install-btn:active {
+      transform: scale(0.95);
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--amber-dim);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Main Content Area */
+    .main-viewport {
+      flex: 1;
+      padding: 16px 16px calc(96px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-view {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+
+    .pulse-dot {
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 10px 28px -12px rgba(0, 0, 0, 0.78);
+    }
+
+    .card-hero {
+      background: linear-gradient(145deg, rgba(14, 26, 38, 0.94), rgba(8, 13, 22, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      box-shadow:
+        inset 0 1px 0 rgba(16, 185, 129, 0.16),
+        0 14px 36px -14px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Typography & Layout Helpers */
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .label-xs {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .pill-emerald {
+      background: var(--emerald-dim);
+      border-color: var(--border-emerald);
+      color: var(--emerald);
+    }
+
+    .pill-rose {
+      background: var(--rose-dim);
+      border-color: rgba(244, 63, 94, 0.34);
+      color: var(--rose);
+    }
+
+    .pill-cyan {
+      background: var(--cyan-dim);
+      border-color: rgba(6, 182, 212, 0.34);
+      color: var(--cyan);
+    }
+
+    .pill-amber {
+      background: var(--amber-dim);
+      border-color: rgba(245, 158, 11, 0.34);
+      color: var(--amber);
+    }
+
+    .pill-gold {
+      background: var(--gold-dim);
+      border-color: rgba(251, 191, 36, 0.36);
+      color: var(--gold);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #04100C;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .btn-amber {
+      background: var(--amber-dim);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: var(--gold);
+    }
+
+    .btn-danger {
+      background: var(--rose-dim);
+      border-color: rgba(244, 63, 94, 0.38);
+      color: #FDA4AF;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 11px;
+      border-radius: 11px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    /* Form Controls */
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .select option {
+      background: var(--bg-card-solid);
+      color: var(--text-primary);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    /* Subject Selector Pills */
+    .sub-pill-btn {
+      padding: 11px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    /* Session & Checklist Rows */
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .check-row {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(12, 18, 30, 0.78);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .check-row:active {
+      transform: scale(0.99);
+    }
+
+    .check-row.done {
+      background: rgba(16, 185, 129, 0.06);
+      border-color: rgba(16, 185, 129, 0.26);
+    }
+
+    .checkbox-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .check-row.done .checkbox-box {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #04100C;
+    }
+
+    .truncate {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Filter Chips */
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--emerald-dim);
+      border-color: var(--border-emerald);
+      color: var(--emerald);
+    }
+
+    /* Fixed Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      width: calc(100% - 24px);
+      max-width: 456px;
+      padding: 6px;
+      border-radius: 20px;
+      background: rgba(10, 15, 26, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.88);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 4px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald);
+    }
+
+    .nav-live-dot {
+      position: absolute;
+      top: 6px;
+      right: 16px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: none;
+    }
+
+    .nav-live-dot.show {
+      display: block;
+    }
+
+    /* Modal Sheet */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    @media (min-width: 520px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 450px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-card-solid);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 26px 26px 0 0;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      animation: sheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (min-width: 520px) {
+      .modal-sheet {
+        border-radius: 24px;
+      }
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(36px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Toast Notifications */
+    .toast-wrap {
+      position: fixed;
+      top: calc(68px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      width: calc(100% - 32px);
+      max-width: 420px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast {
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-primary);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.success {
+      background: rgba(6, 40, 29, 0.95);
+      border-color: var(--border-emerald);
+      color: var(--emerald);
+    }
+
+    .toast.error {
+      background: rgba(48, 12, 22, 0.95);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #FDA4AF;
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Tactical Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <!-- Custom Inline SVG Neon Emerald "S" + ECG Pulse Logo -->
+        <div class="logo-box" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M22.5 9.5C22.5 7.2 20 5.5 16.2 5.5C12.3 5.5 9.8 7.3 9.8 9.9C9.8 12.6 12.1 13.7 16 14.6C20.2 15.5 22.8 16.9 22.8 20.1C22.8 23.2 20 25.5 15.8 25.5C11.8 25.5 9.2 23.6 9.2 21"
+              stroke="#10B981" stroke-width="2.7" stroke-linecap="round" />
+            <path d="M3.5 16H10.5L12.6 12.2L15.4 19.8L17.8 14.8L19.5 16H28.5"
+              stroke="#06B6D4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">SHIVU</span>
+            <span class="brand-badge mono">NEET '27</span>
+          </div>
+          <div id="networkStatusPill" class="status-pill mono">
+            <span class="status-dot"></span>
+            <span id="networkStatusText">OFFLINE READY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="pwaInstallBtn" class="install-btn" onclick="triggerPWAInstall()" aria-label="Install Shivu App">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Install
+        </button>
+
+        <div class="streak-pill mono" title="Active Study Streak">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2c.5 4-3 6-3 10a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6 .5 1.5-1 2.5-1.5 2.5C13 6.5 14 4 12 2zm0 16a2 2 0 0 1-2-2c0-1.2 1-2 2-3 1 1 2 1.8 2 3a2 2 0 0 1-2 2z"/>
+          </svg>
+          <span id="headerStreak">0</span>d
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Tab Viewport -->
+    <main id="mainContent" class="main-viewport"></main>
+
+    <!-- Fixed Translucent 5-Tab Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button class="nav-btn" data-tab="timer" onclick="switchTab('timer')">
+        <span id="navTimerDot" class="nav-live-dot pulse-dot"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/>
+        </svg>
+        <span>Timer</span>
+      </button>
+
+      <button class="nav-btn" data-tab="syllabus" onclick="switchTab('syllabus')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 9l2 2 4-4"/>
+        </svg>
+        <span>Syllabus</span>
+      </button>
+
+      <button class="nav-btn" data-tab="tests" onclick="switchTab('tests')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 15l2.5-2.5 2 2L16 11"/>
+        </svg>
+        <span>Tests</span>
+      </button>
+
+      <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span>Stats</span>
+      </button>
+    </nav>
+
+    <!-- Toast Container -->
+    <div id="toastWrap" class="toast-wrap"></div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay" onclick="handleModalBackdrop(event)">
+      <div id="modalSheet" class="modal-sheet"></div>
+    </div>
+
+    <!-- Hidden File Input for JSON Import -->
+    <input type="file" id="importInput" accept=".json,application/json" class="hidden" onchange="handleImportBackup(event)" />
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. PWA SERVICE WORKER, INSTALL PROMPT & NETWORK STATUS
+    ========================================================================= */
+    let deferredInstallPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => {
+            updateNetworkStatus();
+          })
+          .catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('pwaInstallBtn');
+      if (btn) btn.classList.add('visible');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('pwaInstallBtn');
+      if (btn) btn.classList.remove('visible');
+      showToast('Shivu installed on your home screen!', 'success');
+    });
+
+    async function triggerPWAInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('pwaInstallBtn').classList.remove('visible');
+      }
+      deferredInstallPrompt = null;
+    }
+
+    function updateNetworkStatus() {
+      const pill = document.getElementById('networkStatusPill');
+      const text = document.getElementById('networkStatusText');
+      if (!pill || !text) return;
+      if (navigator.onLine) {
+        pill.classList.remove('offline');
+        text.textContent = 'OFFLINE READY';
+      } else {
+        pill.classList.add('offline');
+        text.textContent = 'OFFLINE MODE';
+      }
+    }
+
+    window.addEventListener('online', updateNetworkStatus);
+    window.addEventListener('offline', updateNetworkStatus);
+
+    /* =========================================================================
+       2. CONSTANTS, QUOTES & OFFICIAL NTA NEET UG SYLLABUS (72 CHAPTERS)
+    ========================================================================= */
+    const STORAGE_KEY = 'shivu_neet27_data';
+    const NEET_EXAM_TS = new Date('2027-05-02T14:00:00+05:30').getTime(); // First Sunday of May 2027, 2:00 PM IST
+    const PREP_START_TS = new Date('2026-05-03T00:00:00+05:30').getTime();
+
+    const SUBJECTS = {
+      Physics:   { color: '#06B6D4', dim: 'rgba(6, 182, 212, 0.14)',  border: 'rgba(6, 182, 212, 0.35)',  short: 'PHY',  max: 180 },
+      Chemistry: { color: '#F59E0B', dim: 'rgba(245, 158, 11, 0.14)', border: 'rgba(245, 158, 11, 0.35)', short: 'CHEM', max: 180 },
+      Biology:   { color: '#10B981', dim: 'rgba(16, 185, 129, 0.14)', border: 'rgba(16, 185, 129, 0.35)', short: 'BIO',  max: 360 }
+    };
+
+    const QUOTES = [
+      "Discipline is choosing what you want most over what you want right now.",
+      "AIIMS doesn't care how tired you felt; it only counts what you mastered.",
+      "Every NCERT line you skip today is a 4-mark regret in May 2027.",
+      "Consistency beats intensity. Show up for your target even on low-energy days.",
+      "Your competition is studying while you negotiate with your comfort zone.",
+      "Don't just count hours—count concepts cleared and mistakes permanently fixed.",
+      "Mock test scores are diagnostic reports. Find the weak organ and treat it.",
+      "A white coat is earned in silent rooms long before the exam hall.",
+      "Physics rewards active problem-solving, not passive reading. Pick up the pen.",
+      "You don't need a new strategy. You need 30 unbroken days of executing this one.",
+      "Yesterday's study hours are gone. Beat them today.",
+      "Small daily margins compound into a 680+ NEET score.",
+      "Pain of discipline weighs ounces; pain of regret weighs tons.",
+      "Master the basics so deeply that tough questions feel familiar.",
+      "Stop waiting for motivation. Start the timer; focus will follow.",
+      "Revision is not optional—forgetting is the default setting of the human brain.",
+      "One focused 90-minute block beats four distracted hours.",
+      "Every wrong MCQ analyzed today saves you -5 marks on exam day.",
+      "Treat every mock test like the actual May 2nd paper.",
+      "Silence the noise. Protect your sleep, your focus, and your daily target.",
+      "Top rankers aren't geniuses; they are relentlessly consistent with their routine.",
+      "When you feel like quitting at hour 7, remember why you started.",
+      "Precision in Biology, speed in Chemistry, calm in Physics.",
+      "Your future patients are counting on the discipline you build today.",
+      "Track the truth. Numbers don't lie, and neither does the OMR sheet.",
+      "Hard chapters become easy the third time you revise them.",
+      "Greatness is built in the hours nobody sees.",
+      "Close the distractions. Open NCERT. Start the clock.",
+      "Don't fear tough questions—fear leaving them unanalyzed.",
+      "May 2, 2027 is coming either way. Meet it prepared.",
+      "Protect your streak. Never miss two days in a row."
+    ];
+
+    const DEFAULT_SYLLABUS = [
+      // Physics (20)
+      { id: 'p1',  subject: 'Physics', cls: '11', name: 'Units & Measurements' },
+      { id: 'p2',  subject: 'Physics', cls: '11', name: 'Kinematics' },
+      { id: 'p3',  subject: 'Physics', cls: '11', name: 'Laws of Motion' },
+      { id: 'p4',  subject: 'Physics', cls: '11', name: 'Work, Energy & Power' },
+      { id: 'p5',  subject: 'Physics', cls: '11', name: 'Rotational Motion' },
+      { id: 'p6',  subject: 'Physics', cls: '11', name: 'Gravitation' },
+      { id: 'p7',  subject: 'Physics', cls: '11', name: 'Properties of Solids & Liquids' },
+      { id: 'p8',  subject: 'Physics', cls: '11', name: 'Thermodynamics' },
+      { id: 'p9',  subject: 'Physics', cls: '11', name: 'Kinetic Theory of Gases' },
+      { id: 'p10', subject: 'Physics', cls: '11', name: 'Oscillations & Waves' },
+      { id: 'p11', subject: 'Physics', cls: '12', name: 'Electrostatics' },
+      { id: 'p12', subject: 'Physics', cls: '12', name: 'Current Electricity' },
+      { id: 'p13', subject: 'Physics', cls: '12', name: 'Moving Charges & Magnetism' },
+      { id: 'p14', subject: 'Physics', cls: '12', name: 'Electromagnetic Induction & AC' },
+      { id: 'p15', subject: 'Physics', cls: '12', name: 'Electromagnetic Waves' },
+      { id: 'p16', subject: 'Physics', cls: '12', name: 'Optics' },
+      { id: 'p17', subject: 'Physics', cls: '12', name: 'Dual Nature of Matter & Radiation' },
+      { id: 'p18', subject: 'Physics', cls: '12', name: 'Atoms & Nuclei' },
+      { id: 'p19', subject: 'Physics', cls: '12', name: 'Electronic Devices' },
+      { id: 'p20', subject: 'Physics', cls: '12', name: 'Experimental Skills' },
+
+      // Chemistry (20)
+      { id: 'c1',  subject: 'Chemistry', cls: '11', name: 'Some Basic Concepts of Chemistry' },
+      { id: 'c2',  subject: 'Chemistry', cls: '11', name: 'Atomic Structure' },
+      { id: 'c3',  subject: 'Chemistry', cls: '11', name: 'Chemical Bonding' },
+      { id: 'c4',  subject: 'Chemistry', cls: '11', name: 'Chemical Thermodynamics' },
+      { id: 'c5',  subject: 'Chemistry', cls: '12', name: 'Solutions' },
+      { id: 'c6',  subject: 'Chemistry', cls: '11', name: 'Equilibrium' },
+      { id: 'c7',  subject: 'Chemistry', cls: '12', name: 'Redox Reactions & Electrochemistry' },
+      { id: 'c8',  subject: 'Chemistry', cls: '12', name: 'Chemical Kinetics' },
+      { id: 'c9',  subject: 'Chemistry', cls: '11', name: 'Classification & Periodicity' },
+      { id: 'c10', subject: 'Chemistry', cls: '11', name: 'p-Block Elements' },
+      { id: 'c11', subject: 'Chemistry', cls: '12', name: 'd & f-Block Elements' },
+      { id: 'c12', subject: 'Chemistry', cls: '12', name: 'Coordination Compounds' },
+      { id: 'c13', subject: 'Chemistry', cls: '11', name: 'Purification of Organic Compounds' },
+      { id: 'c14', subject: 'Chemistry', cls: '11', name: 'Basic Principles of Organic Chemistry' },
+      { id: 'c15', subject: 'Chemistry', cls: '11', name: 'Hydrocarbons' },
+      { id: 'c16', subject: 'Chemistry', cls: '12', name: 'Haloalkanes & Haloarenes' },
+      { id: 'c17', subject: 'Chemistry', cls: '12', name: 'Alcohols, Phenols & Ethers' },
+      { id: 'c18', subject: 'Chemistry', cls: '12', name: 'Aldehydes, Ketones & Carboxylic Acids' },
+      { id: 'c19', subject: 'Chemistry', cls: '12', name: 'Organic Compounds Containing Nitrogen' },
+      { id: 'c20', subject: 'Chemistry', cls: '12', name: 'Biomolecules (Chem)' },
+
+      // Biology (32)
+      { id: 'b1',  subject: 'Biology', cls: '11', name: 'The Living World' },
+      { id: 'b2',  subject: 'Biology', cls: '11', name: 'Biological Classification' },
+      { id: 'b3',  subject: 'Biology', cls: '11', name: 'Plant Kingdom' },
+      { id: 'b4',  subject: 'Biology', cls: '11', name: 'Animal Kingdom' },
+      { id: 'b5',  subject: 'Biology', cls: '11', name: 'Morphology of Flowering Plants' },
+      { id: 'b6',  subject: 'Biology', cls: '11', name: 'Anatomy of Flowering Plants' },
+      { id: 'b7',  subject: 'Biology', cls: '11', name: 'Structural Organisation in Animals' },
+      { id: 'b8',  subject: 'Biology', cls: '11', name: 'Cell: The Unit of Life' },
+      { id: 'b9',  subject: 'Biology', cls: '11', name: 'Biomolecules (Bio)' },
+      { id: 'b10', subject: 'Biology', cls: '11', name: 'Cell Cycle & Cell Division' },
+      { id: 'b11', subject: 'Biology', cls: '11', name: 'Photosynthesis in Higher Plants' },
+      { id: 'b12', subject: 'Biology', cls: '11', name: 'Respiration in Plants' },
+      { id: 'b13', subject: 'Biology', cls: '11', name: 'Plant Growth & Development' },
+      { id: 'b14', subject: 'Biology', cls: '11', name: 'Breathing & Exchange of Gases' },
+      { id: 'b15', subject: 'Biology', cls: '11', name: 'Body Fluids & Circulation' },
+      { id: 'b16', subject: 'Biology', cls: '11', name: 'Excretory Products & Elimination' },
+      { id: 'b17', subject: 'Biology', cls: '11', name: 'Locomotion & Movement' },
+      { id: 'b18', subject: 'Biology', cls: '11', name: 'Neural Control & Coordination' },
+      { id: 'b19', subject: 'Biology', cls: '11', name: 'Chemical Coordination & Integration' },
+      { id: 'b20', subject: 'Biology', cls: '12', name: 'Sexual Reproduction in Flowering Plants' },
+      { id: 'b21', subject: 'Biology', cls: '12', name: 'Human Reproduction' },
+      { id: 'b22', subject: 'Biology', cls: '12', name: 'Reproductive Health' },
+      { id: 'b23', subject: 'Biology', cls: '12', name: 'Principles of Inheritance & Variation' },
+      { id: 'b24', subject: 'Biology', cls: '12', name: 'Molecular Basis of Inheritance' },
+      { id: 'b25', subject: 'Biology', cls: '12', name: 'Evolution' },
+      { id: 'b26', subject: 'Biology', cls: '12', name: 'Human Health & Disease' },
+      { id: 'b27', subject: 'Biology', cls: '12', name: 'Microbes in Human Welfare' },
+      { id: 'b28', subject: 'Biology', cls: '12', name: 'Biotechnology: Principles & Processes' },
+      { id: 'b29', subject: 'Biology', cls: '12', name: 'Biotechnology & its Applications' },
+      { id: 'b30', subject: 'Biology', cls: '12', name: 'Organisms & Populations' },
+      { id: 'b31', subject: 'Biology', cls: '12', name: 'Ecosystem' },
+      { id: 'b32', subject: 'Biology', cls: '12', name: 'Biodiversity & Conservation' }
+    ];
+
+    /* =========================================================================
+       3. STATE MANAGEMENT & LOCALSTORAGE
+    ========================================================================= */
+    const DEFAULT_STATE = {
+      settings: { dailyTargetHours: 10 },
+      sessions: [],
+      timer: {
+        running: false,
+        subject: 'Biology',
+        startTimestamp: null,
+        accumulatedSeconds: 0
+      },
+      syllabusDone: {},
+      customTopics: [],
+      tests: []
+    };
+
+    let state = loadState();
+    let activeTab = 'home';
+    let quoteShift = 0;
+    let sylSubjectFilter = 'All';
+    let sylStatusFilter = 'All';
+    let sylSearchQuery = '';
+    let wakeLock = null;
+    let wakeLockActive = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const p = JSON.parse(raw);
+        return {
+          settings: { dailyTargetHours: p.settings?.dailyTargetHours || 10 },
+          sessions: Array.isArray(p.sessions) ? p.sessions : [],
+          timer: { ...DEFAULT_STATE.timer, ...(p.timer || {}) },
+          syllabusDone: p.syllabusDone || {},
+          customTopics: Array.isArray(p.customTopics) ? p.customTopics : [],
+          tests: Array.isArray(p.tests) ? p.tests : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage full! Export a backup.', 'error');
+      }
+    }
+
+    function getAllChapters() {
+      return [...DEFAULT_SYLLABUS, ...state.customTopics];
+    }
+
+    /* =========================================================================
+       4. DATE, TIME & TELEMETRY HELPERS
+    ========================================================================= */
+    function getDateStr(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getOffsetDate(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return getDateStr(d);
+    }
+
+    function getDayOfYear() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      return Math.floor((now - start) / 86400000);
+    }
+
+    function getDailyQuote() {
+      return QUOTES[(getDayOfYear() + quoteShift) % QUOTES.length];
+    }
+
+    function formatShortDur(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      if (h > 0) return `${h}h ${m}m`;
+      if (m > 0) return `${m}m`;
+      return `${s}s`;
+    }
+
+    function formatHMS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = String(Math.floor(s / 3600)).padStart(2, '0');
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const r = String(s % 60).padStart(2, '0');
+      return `${h}:${m}:${r}`;
+    }
+
+    function getTimerElapsed() {
+      const t = state.timer;
+      let total = t.accumulatedSeconds || 0;
+      if (t.running && t.startTimestamp) {
+        total += Math.floor((Date.now() - t.startTimestamp) / 1000);
+      }
+      return Math.max(0, total);
+    }
+
+    function getDateStudySeconds(dateStr) {
+      return state.sessions
+        .filter(s => s.dateStr === dateStr)
+        .reduce((acc, s) => acc + (s.durationSec || 0), 0);
+    }
+
+    function getDateSubjectSeconds(dateStr) {
+      const map = { Physics: 0, Chemistry: 0, Biology: 0 };
+      state.sessions.forEach(s => {
+        if (s.dateStr === dateStr && map[s.subject] !== undefined) {
+          map[s.subject] += (s.durationSec || 0);
+        }
+      });
+      return map;
+    }
+
+    function getStudyStreak() {
+      const activeDays = new Set(state.sessions.filter(s => s.durationSec >= 60).map(s => s.dateStr));
+      let streak = 0;
+      let offset = activeDays.has(getOffsetDate(0)) ? 0 : 1;
+      while (activeDays.has(getOffsetDate(offset))) {
+        streak++;
+        offset++;
+      }
+      return streak;
+    }
+
+    function getSyllabusMetrics() {
+      const all = getAllChapters();
+      const bySub = {
+        Physics: { done: 0, total: 0 },
+        Chemistry: { done: 0, total: 0 },
+        Biology: { done: 0, total: 0 }
+      };
+      let done = 0;
+      all.forEach(ch => {
+        if (bySub[ch.subject]) bySub[ch.subject].total++;
+        if (state.syllabusDone[ch.id]) {
+          done++;
+          if (bySub[ch.subject]) bySub[ch.subject].done++;
+        }
+      });
+      const total = all.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return { done, total, pending: total - done, pct, bySub };
+    }
+
+    function getAIIMSReadiness() {
+      // 1. Mock Avg (45% weight, target 680+/720)
+      const tests = state.tests;
+      const avgScore = tests.length ? Math.round(tests.reduce((a, b) => a + b.total, 0) / tests.length) : 0;
+      const mockIdx = tests.length ? Math.min(100, Math.max(0, (avgScore / 680) * 100)) : 0;
+
+      // 2. Syllabus Pace (30% weight, completion vs expected time elapsed)
+      const syl = getSyllabusMetrics();
+      const totalSpan = Math.max(1, NEET_EXAM_TS - PREP_START_TS);
+      const elapsedRatio = Math.min(1, Math.max(0.15, (Date.now() - PREP_START_TS) / totalSpan));
+      const expectedPct = Math.min(95, elapsedRatio * 100);
+      const paceIdx = Math.min(100, Math.round((syl.pct / Math.max(1, expectedPct)) * 100));
+
+      // 3. 7-Day Consistency (25% weight, avg daily hours vs daily target)
+      let sec7d = 0;
+      for (let i = 0; i < 7; i++) sec7d += getDateStudySeconds(getOffsetDate(i));
+      const avgHrs = (sec7d / 3600) / 7;
+      const targetHrs = state.settings.dailyTargetHours || 10;
+      const consIdx = Math.min(100, (avgHrs / targetHrs) * 100);
+
+      const score = Math.round(mockIdx * 0.45 + paceIdx * 0.30 + consIdx * 0.25);
+
+      let tier = 'Foundation';
+      let color = '#94A3B8';
+      let pillClass = 'pill-cyan';
+      if (score >= 90 && avgScore >= 685) { tier = 'AIIMS Delhi Ready'; color = '#FBBF24'; pillClass = 'pill-gold'; }
+      else if (score >= 75 && avgScore >= 650) { tier = 'AIIMS Contender'; color = '#10B981'; pillClass = 'pill-emerald'; }
+      else if (score >= 55) { tier = 'State GMC Zone'; color = '#06B6D4'; pillClass = 'pill-cyan'; }
+
+      return { score, tier, color, pillClass, avgScore, sylPct: syl.pct, avgHrs, targetHrs };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* =========================================================================
+       5. ROUTER & HEADER SYNC
+    ========================================================================= */
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      renderActiveTab();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function syncHeader() {
+      document.getElementById('headerStreak').textContent = getStudyStreak();
+      const dot = document.getElementById('navTimerDot');
+      dot.classList.toggle('show', !!state.timer.running);
+    }
+
+    function renderActiveTab() {
+      syncHeader();
+      const root = document.getElementById('mainContent');
+      if (activeTab === 'home') root.innerHTML = renderHome();
+      else if (activeTab === 'timer') root.innerHTML = renderTimer();
+      else if (activeTab === 'syllabus') root.innerHTML = renderSyllabus();
+      else if (activeTab === 'tests') root.innerHTML = renderTests();
+      else if (activeTab === 'stats') root.innerHTML = renderStats();
+      tickLiveElements();
+    }
+
+    /* =========================================================================
+       6. TAB 1: HOME (DASHBOARD)
+    ========================================================================= */
+    function renderHome() {
+      const todayStr = getDateStr();
+      const yestStr = getOffsetDate(1);
+      const todaySec = getDateStudySeconds(todayStr) + (state.timer.running ? getTimerElapsed() : 0);
+      const yestSec = getDateStudySeconds(yestStr);
+      const targetHrs = state.settings.dailyTargetHours || 10;
+      const targetPct = Math.min(100, Math.round((todaySec / (targetHrs * 3600)) * 100));
+
+      const delta = todaySec - yestSec;
+      const pos = delta >= 0;
+      const ratePct = yestSec > 0 ? Math.round((Math.abs(delta) / yestSec) * 100) : (todaySec > 0 ? 100 : 0);
+
+      const aiims = getAIIMSReadiness();
+      const arcLen = 169.65;
+      const arcOff = arcLen - (arcLen * (aiims.score / 100));
+
+      return `
+        <div class="tab-view">
+          <!-- NEET 2027 Countdown Hero -->
+          <section class="card card-hero">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <div class="flex-row">
+                <span class="pulse-dot" style="width:7px;height:7px;border-radius:50%;background:var(--emerald);display:inline-block;"></span>
+                <span class="mono" style="font-size:10px;font-weight:700;letter-spacing:0.14em;color:var(--emerald);">NEET UG 2027 • MAY 02</span>
+              </div>
+              <span class="mono" style="font-size:10px;color:var(--text-muted);">1ST SUNDAY</span>
+            </div>
+            <div class="flex-between" style="align-items:flex-end;">
+              <div>
+                <span id="cdDays" class="mono" style="font-size:38px;font-weight:800;line-height:1;color:#fff;">---</span>
+                <span style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-left:4px;">Days Left</span>
+              </div>
+              <div style="text-align:right;">
+                <div id="cdHMS" class="mono" style="font-size:18px;font-weight:800;color:var(--emerald);letter-spacing:0.06em;">--:--:--</div>
+                <div class="mono" style="font-size:9px;color:var(--text-muted);letter-spacing:0.12em;">HRS : MIN : SEC</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Daily Discipline Quote -->
+          <section class="card" style="padding:13px 14px;">
+            <div class="flex-between" style="align-items:flex-start;">
+              <div class="flex-row" style="align-items:flex-start;gap:10px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#10B981" style="flex-shrink:0;margin-top:2px;opacity:0.85;">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+                <p id="quoteDisplay" style="font-size:12.5px;line-height:1.5;color:#E2E8F0;font-weight:500;">"${getDailyQuote()}"</p>
+              </div>
+              <button class="icon-btn" onclick="cycleQuote()" aria-label="Next Quote">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- Today vs Yesterday Progress Card -->
+          <section class="card" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="flex-between" style="align-items:flex-start;">
+              <div>
+                <div class="label-xs">Today's Study</div>
+                <div style="margin-top:4px;display:flex;align-items:baseline;gap:6px;">
+                  <span class="mono" style="font-size:26px;font-weight:800;color:#fff;">${formatShortDur(todaySec)}</span>
+                  <span class="mono" style="font-size:12px;color:var(--text-muted);">/ ${targetHrs}h</span>
+                </div>
+              </div>
+              <span class="pill mono ${pos ? 'pill-emerald' : 'pill-rose'}">
+                ${pos ? '▲' : '▼'} ${pos ? '+' : '-'}${formatShortDur(Math.abs(delta))} (${pos ? '+' : '-'}${ratePct}%)
+              </span>
+            </div>
+
+            <div>
+              <div class="flex-between mono" style="font-size:10px;color:var(--text-muted);margin-bottom:5px;">
+                <span>Daily Target: ${targetPct}%</span>
+                <span>Yesterday: ${formatShortDur(yestSec)}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${targetPct}%;background:linear-gradient(90deg,var(--emerald),var(--cyan));"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- AIIMS Readiness Telemetry Card -->
+          <section class="card">
+            <div class="flex-between" style="margin-bottom:10px;">
+              <div class="flex-row">
+                <div style="width:32px;height:32px;border-radius:10px;background:var(--gold-dim);border:1px solid rgba(251,191,36,0.3);display:flex;align-items:center;justify-content:center;color:var(--gold);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M12 8v6"/><path d="M9 11h6"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="section-title" style="color:#fff;">AIIMS Readiness</div>
+                  <div style="font-size:10px;color:var(--text-muted);">Telemetry Index (0–100)</div>
+                </div>
+              </div>
+              <span class="pill mono ${aiims.pillClass}">${aiims.tier}</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:16px;margin:8px 0;">
+              <!-- Semicircular SVG Gauge -->
+              <div style="position:relative;width:128px;height:72px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:center;">
+                <svg viewBox="0 0 128 72" width="128" height="72" style="overflow:visible;">
+                  <path d="M 10 64 A 54 54 0 0 1 118 64" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" stroke-linecap="round" />
+                  <path d="M 10 64 A 54 54 0 0 1 118 64" fill="none" stroke="${aiims.color}" stroke-width="10" stroke-linecap="round"
+                    stroke-dasharray="${arcLen}" stroke-dashoffset="${arcOff}"
+                    style="transition:stroke-dashoffset 0.6s ease;filter:drop-shadow(0 0 8px ${aiims.color}66);" />
+                </svg>
+                <div style="position:absolute;bottom:0;text-align:center;">
+                  <div class="mono" style="font-size:24px;font-weight:800;line-height:1;color:#fff;">${aiims.score}</div>
+                  <div class="mono" style="font-size:9px;color:var(--text-muted);margin-top:2px;">/ 100 IDX</div>
+                </div>
+              </div>
+
+              <!-- 3 Pillars -->
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;font-size:11px;">
+                <div class="flex-between">
+                  <span style="color:var(--text-muted);">Mock Avg (680+)</span>
+                  <span class="mono" style="font-weight:700;color:#fff;">${aiims.avgScore || '--'}/720</span>
+                </div>
+                <div class="flex-between">
+                  <span style="color:var(--text-muted);">Syllabus Pace</span>
+                  <span class="mono" style="font-weight:700;color:#fff;">${aiims.sylPct}%</span>
+                </div>
+                <div class="flex-between">
+                  <span style="color:var(--text-muted);">7d Consistency</span>
+                  <span class="mono" style="font-weight:700;color:#fff;">${aiims.avgHrs.toFixed(1)}h/d</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function cycleQuote() {
+      quoteShift++;
+      const el = document.getElementById('quoteDisplay');
+      if (el) el.textContent = `"${getDailyQuote()}"`;
+    }
+
+    /* =========================================================================
+       7. TAB 2: STUDY TIMER ENGINE
+    ========================================================================= */
+    function renderTimer() {
+      const t = state.timer;
+      const elapsed = getTimerElapsed();
+      const subMeta = SUBJECTS[t.subject] || SUBJECTS.Biology;
+      const todayStr = getDateStr();
+      const todaySessions = state.sessions
+        .filter(s => s.dateStr === todayStr)
+        .sort((a, b) => b.timestamp - a.timestamp);
+
+      const r = 98;
+      const circ = 2 * Math.PI * r;
+      const offset = circ - (circ * ((elapsed % 3600) / 3600));
+
+      return `
+        <div class="tab-view">
+          <!-- Subject Selector Pills -->
+          <div class="grid-3">
+            ${['Physics', 'Chemistry', 'Biology'].map(sub => {
+              const m = SUBJECTS[sub];
+              const sel = t.subject === sub;
+              return `
+                <button class="sub-pill-btn" onclick="setTimerSubject('${sub}')" ${t.running ? 'disabled' : ''}
+                  style="${sel ? `background:${m.dim};border-color:${m.color};color:${m.color};box-shadow:0 0 16px ${m.color}25;` : ''}">
+                  ${sub}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Orbital Timer Card -->
+          <section class="card" style="display:flex;flex-direction:column;align-items:center;">
+            <div class="flex-between" style="width:100%;margin-bottom:6px;">
+              <span class="mono" style="font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:0.12em;">
+                ${t.running ? '● LIVE SESSION' : (elapsed > 0 ? '● PAUSED' : '● READY')}
+              </span>
+              <button class="pill mono ${wakeLockActive ? 'pill-emerald' : ''}" onclick="toggleWakeLock()"
+                style="cursor:pointer;${!wakeLockActive ? 'background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);color:var(--text-muted);' : ''}">
+                Keep Screen ${wakeLockActive ? 'ON' : 'OFF'}
+              </button>
+            </div>
+
+            <!-- Orbital SVG Ring -->
+            <div style="position:relative;width:228px;height:228px;display:flex;align-items:center;justify-content:center;margin:8px 0;">
+              <svg viewBox="0 0 228 228" width="228" height="228" style="transform:rotate(-90deg);">
+                <circle cx="114" cy="114" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="10" />
+                <circle id="timerRing" cx="114" cy="114" r="${r}" fill="none" stroke="${subMeta.color}" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="${circ}" stroke-dashoffset="${offset}"
+                  style="transition:stroke-dashoffset 0.5s linear;filter:drop-shadow(0 0 12px ${subMeta.color}66);" />
+              </svg>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                <span class="mono" style="font-size:11px;font-weight:800;letter-spacing:0.18em;color:${subMeta.color};text-transform:uppercase;">${t.subject}</span>
+                <div id="timerReadout" class="mono" style="font-size:36px;font-weight:800;color:#fff;margin-top:4px;">${formatHMS(elapsed)}</div>
+                <span class="mono" style="font-size:10px;color:var(--text-muted);margin-top:4px;">Timestamp Synced</span>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="grid-2" style="width:100%;margin-top:10px;">
+              ${!t.running ? `
+                <button class="btn btn-primary" style="${elapsed === 0 ? 'grid-column:span 2;' : ''}" onclick="startTimer()">
+                  ${elapsed > 0 ? 'Resume' : 'Start Session'}
+                </button>
+              ` : `
+                <button class="btn btn-amber" onclick="pauseTimer()">Pause</button>
+              `}
+              ${(t.running || elapsed > 0) ? `
+                <button class="btn btn-danger" onclick="openStopModal()">Stop & Save</button>
+              ` : ''}
+            </div>
+
+            <button class="btn btn-secondary btn-sm" style="margin-top:10px;width:100%;" onclick="openManualSessionModal()">
+              + Manual Log
+            </button>
+          </section>
+
+          <!-- Today's Sessions Timeline -->
+          <section class="card">
+            <div class="flex-between" style="margin-bottom:10px;">
+              <span class="section-title">Today's Sessions (${todaySessions.length})</span>
+              <span class="mono" style="font-size:12px;font-weight:700;color:var(--emerald);">${formatShortDur(getDateStudySeconds(todayStr))}</span>
+            </div>
+            ${todaySessions.length === 0 ? `
+              <p style="text-align:center;font-size:12px;color:var(--text-muted);padding:16px 0;">No study sessions logged today yet.</p>
+            ` : `
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${todaySessions.map(s => {
+                  const m = SUBJECTS[s.subject] || SUBJECTS.Biology;
+                  return `
+                    <div class="list-row">
+                      <div class="flex-row" style="min-width:0;gap:10px;">
+                        <span style="width:8px;height:8px;border-radius:50%;background:${m.color};flex-shrink:0;"></span>
+                        <div style="min-width:0;">
+                          <div class="flex-row" style="gap:6px;">
+                            <span class="mono" style="font-size:10px;font-weight:800;color:${m.color};">${m.short}</span>
+                            ${s.mcqs > 0 ? `<span class="mono" style="font-size:10px;color:var(--text-muted);">${s.mcqs} MCQs</span>` : ''}
+                          </div>
+                          <div class="truncate" style="font-size:12.5px;font-weight:600;color:#E2E8F0;margin-top:2px;">${escapeHtml(s.topic)}</div>
+                        </div>
+                      </div>
+                      <div class="flex-row" style="flex-shrink:0;">
+                        <span class="mono" style="font-size:12px;font-weight:700;color:#fff;">${formatShortDur(s.durationSec)}</span>
+                        <button class="icon-btn" onclick="deleteSession('${s.id}')" aria-label="Delete session">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    function setTimerSubject(sub) {
+      if (state.timer.running) return;
+      state.timer.subject = sub;
+      saveState();
+      renderActiveTab();
+    }
+
+    function startTimer() {
+      state.timer.running = true;
+      state.timer.startTimestamp = Date.now();
+      saveState();
+      renderActiveTab();
+      showToast(`${state.timer.subject} timer started`, 'success');
+    }
+
+    function pauseTimer() {
+      if (!state.timer.running) return;
+      state.timer.accumulatedSeconds = getTimerElapsed();
+      state.timer.running = false;
+      state.timer.startTimestamp = null;
+      saveState();
+      renderActiveTab();
+    }
+
+    async function toggleWakeLock() {
+      if (!('wakeLock' in navigator)) {
+        showToast('Wake Lock not supported on this browser.', 'error');
+        return;
+      }
+      try {
+        if (wakeLockActive && wakeLock) {
+          await wakeLock.release();
+          wakeLock = null;
+          wakeLockActive = false;
+          showToast('Keep Screen On disabled');
+        } else {
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeLockActive = true;
+          wakeLock.addEventListener('release', () => {
+            wakeLockActive = false;
+            if (activeTab === 'timer') renderActiveTab();
+          });
+          showToast('Keep Screen On enabled', 'success');
+        }
+        renderActiveTab();
+      } catch (e) {
+        showToast('Unable to activate Wake Lock.', 'error');
+      }
+    }
+
+    function openStopModal() {
+      if (state.timer.running) pauseTimer();
+      const elapsed = getTimerElapsed();
+      const sub = state.timer.subject;
+      openModal(`
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="flex-between">
+            <h3 style="font-size:16px;font-weight:800;">Save Study Session</h3>
+            <span class="pill pill-emerald mono">${formatHMS(elapsed)}</span>
+          </div>
+          <div>
+            <label class="field-label">Subject</label>
+            <select id="mSaveSub" class="select">
+              <option value="Physics" ${sub==='Physics'?'selected':''}>Physics</option>
+              <option value="Chemistry" ${sub==='Chemistry'?'selected':''}>Chemistry</option>
+              <option value="Biology" ${sub==='Biology'?'selected':''}>Biology</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Topic / Chapter Studied</label>
+            <input id="mSaveTopic" class="input" type="text" placeholder="e.g., Electrostatics & Gauss Law" />
+          </div>
+          <div>
+            <label class="field-label">MCQs Solved</label>
+            <input id="mSaveMcqs" class="input mono" type="number" min="0" value="0" />
+          </div>
+          <div class="grid-2" style="margin-top:4px;">
+            <button class="btn btn-secondary" onclick="discardTimer()">Discard</button>
+            <button class="btn btn-primary" onclick="commitTimerSession(${elapsed})">Save Log</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function commitTimerSession(durationSec) {
+      const subject = document.getElementById('mSaveSub').value;
+      const topic = document.getElementById('mSaveTopic').value.trim() || `${subject} Study Block`;
+      const mcqs = Math.max(0, parseInt(document.getElementById('mSaveMcqs').value, 10) || 0);
+
+      if (durationSec >= 10) {
+        state.sessions.push({
+          id: 's_' + Date.now(),
+          subject,
+          durationSec,
+          topic,
+          mcqs,
+          dateStr: getDateStr(),
+          timestamp: Date.now()
+        });
+        showToast(`Saved ${formatShortDur(durationSec)} of ${subject}`, 'success');
+      } else {
+        showToast('Session under 10s discarded.');
+      }
+
+      state.timer = { running: false, subject, startTimestamp: null, accumulatedSeconds: 0 };
+      saveState();
+      closeModal();
+      renderActiveTab();
+    }
+
+    function discardTimer() {
+      state.timer.running = false;
+      state.timer.startTimestamp = null;
+      state.timer.accumulatedSeconds = 0;
+      saveState();
+      closeModal();
+      renderActiveTab();
+      showToast('Timer reset');
+    }
+
+    function openManualSessionModal() {
+      openModal(`
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="flex-between">
+            <h3 style="font-size:16px;font-weight:800;">Add Manual Session</h3>
+            <button class="icon-btn" onclick="closeModal()">✕</button>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Subject</label>
+              <select id="manSub" class="select">
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Date</label>
+              <input id="manDate" class="input mono" type="date" value="${getDateStr()}" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Hours</label>
+              <input id="manH" class="input mono" type="number" min="0" max="16" value="1" />
+            </div>
+            <div>
+              <label class="field-label">Minutes</label>
+              <input id="manM" class="input mono" type="number" min="0" max="59" value="30" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Topic / Chapter</label>
+            <input id="manTopic" class="input" type="text" placeholder="e.g., Organic Chemistry PYQs" />
+          </div>
+          <div>
+            <label class="field-label">MCQs Solved</label>
+            <input id="manMcqs" class="input mono" type="number" min="0" value="0" />
+          </div>
+          <button class="btn btn-primary" onclick="saveManualSession()">Log Study Hours</button>
+        </div>
+      `);
+    }
+
+    function saveManualSession() {
+      const subject = document.getElementById('manSub').value;
+      const dateStr = document.getElementById('manDate').value || getDateStr();
+      const h = Math.max(0, parseInt(document.getElementById('manH').value, 10) || 0);
+      const m = Math.max(0, parseInt(document.getElementById('manM').value, 10) || 0);
+      const durationSec = h * 3600 + m * 60;
+      if (durationSec <= 0) {
+        showToast('Enter a valid duration.', 'error');
+        return;
+      }
+      state.sessions.push({
+        id: 's_' + Date.now(),
+        subject,
+        durationSec,
+        topic: document.getElementById('manTopic').value.trim() || `${subject} Study`,
+        mcqs: Math.max(0, parseInt(document.getElementById('manMcqs').value, 10) || 0),
+        dateStr,
+        timestamp: Date.now()
+      });
+      saveState();
+      closeModal();
+      renderActiveTab();
+      showToast('Manual session logged!', 'success');
+    }
+
+    function deleteSession(id) {
+      state.sessions = state.sessions.filter(s => s.id !== id);
+      saveState();
+      renderActiveTab();
+      showToast('Session deleted');
+    }
+
+    /* =========================================================================
+       8. TAB 3: SYLLABUS TRACKER + DONUT CHART
+    ========================================================================= */
+    function renderSyllabus() {
+      const m = getSyllabusMetrics();
+      const r = 40;
+      const circ = 2 * Math.PI * r;
+      const dashOff = circ - (circ * (m.pct / 100));
+
+      const filtered = getAllChapters().filter(ch => {
+        if (sylSubjectFilter !== 'All' && ch.subject !== sylSubjectFilter) return false;
+        const isDone = !!state.syllabusDone[ch.id];
+        if (sylStatusFilter === 'Done' && !isDone) return false;
+        if (sylStatusFilter === 'Pending' && isDone) return false;
+        if (sylSearchQuery && !ch.name.toLowerCase().includes(sylSearchQuery.toLowerCase())) return false;
+        return true;
+      });
+
+      return `
+        <div class="tab-view">
+          <!-- Donut Chart + Subject Progress Bars -->
+          <section class="card">
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div style="position:relative;width:104px;height:104px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 100 100" width="104" height="104" style="transform:rotate(-90deg);">
+                  <circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" />
+                  <circle cx="50" cy="50" r="${r}" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round"
+                    stroke-dasharray="${circ}" stroke-dashoffset="${dashOff}"
+                    style="transition:stroke-dashoffset 0.5s ease;filter:drop-shadow(0 0 8px rgba(16,185,129,0.45));" />
+                </svg>
+                <div style="position:absolute;text-align:center;">
+                  <div class="mono" style="font-size:20px;font-weight:800;color:#fff;line-height:1;">${m.pct}%</div>
+                  <div class="mono" style="font-size:9px;color:var(--text-muted);margin-top:3px;">${m.done}/${m.total}</div>
+                </div>
+              </div>
+
+              <div style="flex:1;display:flex;flex-direction:column;gap:9px;">
+                ${['Physics', 'Chemistry', 'Biology'].map(sub => {
+                  const sm = SUBJECTS[sub];
+                  const st = m.bySub[sub];
+                  const p = st.total ? Math.round((st.done / st.total) * 100) : 0;
+                  return `
+                    <div>
+                      <div class="flex-between" style="font-size:11px;margin-bottom:3px;">
+                        <span style="font-weight:700;color:#E2E8F0;">${sub}</span>
+                        <span class="mono" style="color:var(--text-muted);">${st.done}/${st.total} (${p}%)</span>
+                      </div>
+                      <div class="progress-track" style="height:6px;">
+                        <div class="progress-fill" style="width:${p}%;background:${sm.color};"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <div class="flex-between mono" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-subtle);font-size:10px;color:var(--text-muted);">
+              <span>DONE: <strong style="color:var(--emerald);">${m.done}</strong></span>
+              <span>PENDING: <strong style="color:var(--amber);">${m.pending}</strong></span>
+              <span>TOTAL: <strong style="color:#fff;">${m.total}</strong></span>
+            </div>
+          </section>
+
+          <!-- Search + Custom Topic -->
+          <div class="flex-row">
+            <input class="input" type="text" placeholder="Search chapters..." value="${escapeHtml(sylSearchQuery)}"
+              oninput="sylSearchQuery=this.value; renderActiveTab();" />
+            <button class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="openCustomTopicModal()">+ Topic</button>
+          </div>
+
+          <!-- Subject & Status Filters -->
+          <div class="flex-between" style="gap:8px;">
+            <div class="chip-row">
+              ${['All', 'Physics', 'Chemistry', 'Biology'].map(sub => `
+                <button class="chip ${sylSubjectFilter===sub ? 'active' : ''}" onclick="sylSubjectFilter='${sub}'; renderActiveTab();">${sub}</button>
+              `).join('')}
+            </div>
+            <div class="flex-row" style="gap:4px;flex-shrink:0;">
+              ${['All', 'Pending', 'Done'].map(st => `
+                <button class="chip mono ${sylStatusFilter===st ? 'active' : ''}" style="padding:6px 8px;font-size:10px;" onclick="sylStatusFilter='${st}'; renderActiveTab();">${st}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Chapter Checklist -->
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${filtered.length === 0 ? `
+              <div class="card" style="text-align:center;font-size:12px;color:var(--text-muted);">No chapters match your filter.</div>
+            ` : filtered.map(ch => {
+              const done = !!state.syllabusDone[ch.id];
+              const sm = SUBJECTS[ch.subject] || SUBJECTS.Biology;
+              return `
+                <button class="check-row ${done ? 'done' : ''}" onclick="toggleChapter('${ch.id}')">
+                  <div class="flex-row" style="min-width:0;gap:11px;">
+                    <div class="checkbox-box">
+                      ${done ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' : ''}
+                    </div>
+                    <div style="min-width:0;">
+                      <div class="truncate" style="font-size:12.5px;font-weight:600;${done ? 'text-decoration:line-through;color:var(--text-secondary);' : 'color:#fff;'}">${escapeHtml(ch.name)}</div>
+                      <div class="flex-row mono" style="gap:6px;margin-top:2px;font-size:10px;">
+                        <span style="color:${sm.color};font-weight:700;">${sm.short}</span>
+                        <span style="color:var(--text-muted);">Class ${ch.cls || '12'}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="mono" style="font-size:9px;font-weight:700;padding:3px 7px;border-radius:999px;flex-shrink:0;${done ? 'background:var(--emerald-dim);color:var(--emerald);' : 'background:rgba(255,255,255,0.05);color:var(--text-muted);'}">
+                    ${done ? 'DONE' : 'PENDING'}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleChapter(id) {
+      state.syllabusDone[id] = !state.syllabusDone[id];
+      saveState();
+      renderActiveTab();
+    }
+
+    function openCustomTopicModal() {
+      openModal(`
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="flex-between">
+            <h3 style="font-size:16px;font-weight:800;">Add Custom Topic</h3>
+            <button class="icon-btn" onclick="closeModal()">✕</button>
+          </div>
+          <div>
+            <label class="field-label">Topic Name</label>
+            <input id="custTopicName" class="input" type="text" placeholder="e.g., NCERT Diagrams Revision" />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Subject</label>
+              <select id="custTopicSub" class="select">
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Class</label>
+              <select id="custTopicCls" class="select">
+                <option value="11">Class 11</option>
+                <option value="12">Class 12</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="saveCustomTopic()">Add to Syllabus</button>
+        </div>
+      `);
+    }
+
+    function saveCustomTopic() {
+      const name = document.getElementById('custTopicName').value.trim();
+      if (!name) {
+        showToast('Enter a topic name.', 'error');
+        return;
+      }
+      state.customTopics.push({
+        id: 'ct_' + Date.now(),
+        subject: document.getElementById('custTopicSub').value,
+        cls: document.getElementById('custTopicCls').value,
+        name
+      });
+      saveState();
+      closeModal();
+      renderActiveTab();
+      showToast('Custom topic added!', 'success');
+    }
+
+    /* =========================================================================
+       9. TAB 4: TESTS & MARKS RECORDER
+    ========================================================================= */
+    function renderTests() {
+      const tests = [...state.tests].sort((a, b) => new Date(b.dateStr) - new Date(a.dateStr));
+      const best = tests.length ? Math.max(...tests.map(t => t.total)) : 0;
+      const avg = tests.length ? Math.round(tests.reduce((a, b) => a + b.total, 0) / tests.length) : 0;
+
+      return `
+        <div class="tab-view">
+          <div class="flex-between">
+            <div>
+              <h2 style="font-size:16px;font-weight:800;color:#fff;">Mock Tests & Marks</h2>
+              <p style="font-size:11px;color:var(--text-muted);">Subject-wise & Direct /720 tracking</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openAddTestModal()">+ Log Test</button>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="grid-3">
+            <div class="card" style="padding:12px;text-align:center;">
+              <div class="label-xs">Best</div>
+              <div class="mono" style="font-size:19px;font-weight:800;color:var(--gold);margin-top:4px;">${best || '--'}</div>
+              <div class="mono" style="font-size:9px;color:var(--text-muted);">/ 720</div>
+            </div>
+            <div class="card" style="padding:12px;text-align:center;">
+              <div class="label-xs">Average</div>
+              <div class="mono" style="font-size:19px;font-weight:800;color:var(--emerald);margin-top:4px;">${avg || '--'}</div>
+              <div class="mono" style="font-size:9px;color:var(--text-muted);">/ 720</div>
+            </div>
+            <div class="card" style="padding:12px;text-align:center;">
+              <div class="label-xs">Logged</div>
+              <div class="mono" style="font-size:19px;font-weight:800;color:#fff;margin-top:4px;">${tests.length}</div>
+              <div class="mono" style="font-size:9px;color:var(--text-muted);">Tests</div>
+            </div>
+          </div>
+
+          <!-- Score Trend SVG -->
+          <section class="card">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="section-title">Score Trajectory</span>
+              <div class="flex-row mono" style="font-size:9px;">
+                <span style="color:var(--gold);">--- 680 AIIMS</span>
+                <span style="color:var(--cyan);">--- 620 GMC</span>
+              </div>
+            </div>
+            ${renderScoreTrendSVG(tests)}
+          </section>
+
+          <!-- Test Cards -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            ${tests.length === 0 ? `
+              <div class="card" style="text-align:center;font-size:12px;color:var(--text-muted);padding:22px;">
+                No mock tests logged yet. Tap <strong>+ Log Test</strong> to record your score.
+              </div>
+            ` : tests.map(t => {
+              const pClass = t.total >= 680 ? 'pill-gold' : (t.total >= 620 ? 'pill-emerald' : 'pill-cyan');
+              return `
+                <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:9px;">
+                  <div class="flex-between" style="align-items:flex-start;">
+                    <div>
+                      <div style="font-size:13px;font-weight:700;color:#fff;">${escapeHtml(t.name)}</div>
+                      <div class="mono" style="font-size:10px;color:var(--text-muted);margin-top:2px;">
+                        ${t.dateStr}${t.wrong > 0 ? ` • ${t.wrong} Wrong` : ''}
+                      </div>
+                    </div>
+                    <div class="flex-row">
+                      <span class="pill mono ${pClass}" style="font-size:12px;">${t.total}/720</span>
+                      <button class="icon-btn" onclick="deleteTest('${t.id}')" aria-label="Delete test">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  ${t.subjectWise ? `
+                    <div class="flex-row mono" style="gap:6px;flex-wrap:wrap;font-size:10px;">
+                      <span class="pill pill-cyan">PHY ${t.phy}/180</span>
+                      <span class="pill pill-amber">CHEM ${t.chem}/180</span>
+                      <span class="pill pill-emerald">BIO ${t.bio}/360</span>
+                    </div>
+                  ` : ''}
+                  ${t.notes ? `
+                    <div style="font-size:11.5px;color:var(--text-secondary);background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);border-radius:10px;padding:8px 10px;">
+                      ${escapeHtml(t.notes)}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScoreTrendSVG(testsDesc) {
+      const data = [...testsDesc].reverse().slice(-10);
+      if (data.length < 2) {
+        return `<div style="height:110px;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--text-muted);">Log at least 2 tests to plot your score trend.</div>`;
+      }
+      const W = 340, H = 135, pL = 28, pR = 12, pT = 14, pB = 20;
+      const plotW = W - pL - pR;
+      const plotH = H - pT - pB;
+      const minY = 200, maxY = 720;
+      const mapY = v => pT + plotH - ((Math.max(minY, Math.min(maxY, v)) - minY) / (maxY - minY)) * plotH;
+      const mapX = i => pL + (i / (data.length - 1)) * plotW;
+
+      const pts = data.map((t, i) => `${mapX(i).toFixed(1)},${mapY(t.total).toFixed(1)}`).join(' ');
+      const y680 = mapY(680).toFixed(1);
+      const y620 = mapY(620).toFixed(1);
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;overflow:visible;">
+          <line x1="${pL}" y1="${y680}" x2="${W-pR}" y2="${y680}" stroke="#FBBF24" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1" />
+          <text x="2" y="${Number(y680)+3}" fill="#FBBF24" font-size="8" font-family="monospace">680</text>
+          <line x1="${pL}" y1="${y620}" x2="${W-pR}" y2="${y620}" stroke="#06B6D4" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1" />
+          <text x="2" y="${Number(y620)+3}" fill="#06B6D4" font-size="8" font-family="monospace">620</text>
+          <polyline fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"
+            style="filter:drop-shadow(0 0 6px rgba(16,185,129,0.45));" />
+          ${data.map((t, i) => `
+            <circle cx="${mapX(i).toFixed(1)}" cy="${mapY(t.total).toFixed(1)}" r="3.8" fill="#06090F" stroke="#10B981" stroke-width="2" />
+            <text x="${mapX(i).toFixed(1)}" y="${H-4}" text-anchor="middle" fill="#64748B" font-size="8" font-family="monospace">T${i+1}</text>
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    function openAddTestModal() {
+      openModal(`
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="flex-between">
+            <h3 style="font-size:16px;font-weight:800;">Log Mock Test</h3>
+            <button class="icon-btn" onclick="closeModal()">✕</button>
+          </div>
+          <div>
+            <label class="field-label">Test Name</label>
+            <input id="tName" class="input" type="text" placeholder="e.g., Major Mock Test 05" />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Date</label>
+              <input id="tDate" class="input mono" type="date" value="${getDateStr()}" />
+            </div>
+            <div>
+              <label class="field-label">Wrong Qs</label>
+              <input id="tWrong" class="input mono" type="number" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="flex-between" style="padding:8px 10px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);">
+            <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">Direct Total Only (/720)</span>
+            <input id="tDirectToggle" type="checkbox" onchange="toggleDirectMode()" style="width:18px;height:18px;accent-color:var(--emerald);" />
+          </div>
+
+          <div id="tSubWrap" class="grid-3">
+            <div>
+              <label class="field-label" style="color:var(--cyan);">PHY (/180)</label>
+              <input id="tPhy" class="input mono" type="number" max="180" min="-45" oninput="autoSumTest()" placeholder="150" />
+            </div>
+            <div>
+              <label class="field-label" style="color:var(--amber);">CHEM (/180)</label>
+              <input id="tChem" class="input mono" type="number" max="180" min="-45" oninput="autoSumTest()" placeholder="155" />
+            </div>
+            <div>
+              <label class="field-label" style="color:var(--emerald);">BIO (/360)</label>
+              <input id="tBio" class="input mono" type="number" max="360" min="-90" oninput="autoSumTest()" placeholder="335" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" style="color:var(--emerald);">Total Marks (/720)</label>
+            <input id="tTotal" class="input mono" type="number" max="720" min="-180" placeholder="640" style="font-weight:800;border-color:var(--border-emerald);" />
+          </div>
+
+          <div>
+            <label class="field-label">Mistake Notes (Optional)</label>
+            <textarea id="tNotes" class="textarea" rows="2" placeholder="Silly calculation errors in Electrostatics..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" onclick="saveTestRecord()">Save Test Record</button>
+        </div>
+      `);
+    }
+
+    function toggleDirectMode() {
+      const direct = document.getElementById('tDirectToggle').checked;
+      document.getElementById('tSubWrap').classList.toggle('hidden', direct);
+    }
+
+    function autoSumTest() {
+      const p = parseInt(document.getElementById('tPhy').value, 10) || 0;
+      const c = parseInt(document.getElementById('tChem').value, 10) || 0;
+      const b = parseInt(document.getElementById('tBio').value, 10) || 0;
+      document.getElementById('tTotal').value = Math.min(720, p + c + b);
+    }
+
+    function saveTestRecord() {
+      const direct = document.getElementById('tDirectToggle').checked;
+      const total = parseInt(document.getElementById('tTotal').value, 10);
+      if (isNaN(total) || total > 720 || total < -180) {
+        showToast('Enter valid Total Marks (up to 720).', 'error');
+        return;
+      }
+      state.tests.push({
+        id: 't_' + Date.now(),
+        name: document.getElementById('tName').value.trim() || `Mock Test #${state.tests.length + 1}`,
+        dateStr: document.getElementById('tDate').value || getDateStr(),
+        total,
+        subjectWise: !direct,
+        phy: direct ? 0 : (parseInt(document.getElementById('tPhy').value, 10) || 0),
+        chem: direct ? 0 : (parseInt(document.getElementById('tChem').value, 10) || 0),
+        bio: direct ? 0 : (parseInt(document.getElementById('tBio').value, 10) || 0),
+        wrong: Math.max(0, parseInt(document.getElementById('tWrong').value, 10) || 0),
+        notes: document.getElementById('tNotes').value.trim()
+      });
+      saveState();
+      closeModal();
+      renderActiveTab();
+      showToast(`Test saved: ${total}/720`, 'success');
+    }
+
+    function deleteTest(id) {
+      state.tests = state.tests.filter(t => t.id !== id);
+      saveState();
+      renderActiveTab();
+      showToast('Test deleted');
+    }
+
+    /* =========================================================================
+       10. TAB 5: STATS, ANALYTICS & BACKUP
+    ========================================================================= */
+    function renderStats() {
+      const totalSec = state.sessions.reduce((a, b) => a + (b.durationSec || 0), 0);
+      const totalMcqs = state.sessions.reduce((a, b) => a + (b.mcqs || 0), 0);
+      const subTotals = { Physics: 0, Chemistry: 0, Biology: 0 };
+      state.sessions.forEach(s => { if (subTotals[s.subject] !== undefined) subTotals[s.subject] += s.durationSec; });
+
+      return `
+        <div class="tab-view">
+          <div class="grid-2">
+            <div class="card" style="padding:14px;">
+              <div class="label-xs">Lifetime Study</div>
+              <div class="mono" style="font-size:24px;font-weight:800;color:#fff;margin-top:4px;">${(totalSec / 3600).toFixed(1)}h</div>
+              <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${state.sessions.length} sessions</div>
+            </div>
+            <div class="card" style="padding:14px;">
+              <div class="label-xs">MCQs Solved</div>
+              <div class="mono" style="font-size:24px;font-weight:800;color:var(--emerald);margin-top:4px;">${totalMcqs}</div>
+              <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">Total questions</div>
+            </div>
+          </div>
+
+          <!-- 7-Day Study Hours Bar Chart -->
+          <section class="card">
+            <div class="flex-between" style="margin-bottom:10px;">
+              <span class="section-title">7-Day Study Hours</span>
+              <span class="mono" style="font-size:10px;color:var(--emerald);">--- ${state.settings.dailyTargetHours}h Goal</span>
+            </div>
+            ${render7DayBarSVG()}
+          </section>
+
+          <!-- Subject Balance -->
+          <section class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <span class="section-title">Subject Balance</span>
+            ${['Physics', 'Chemistry', 'Biology'].map(sub => {
+              const m = SUBJECTS[sub];
+              const pct = totalSec > 0 ? Math.round((subTotals[sub] / totalSec) * 100) : 0;
+              return `
+                <div>
+                  <div class="flex-between" style="font-size:12px;margin-bottom:4px;">
+                    <span style="font-weight:700;color:#E2E8F0;">${sub}</span>
+                    <span class="mono" style="color:var(--text-secondary);">${(subTotals[sub]/3600).toFixed(1)}h (${pct}%)</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${pct}%;background:${m.color};"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </section>
+
+          <!-- Daily Study Target Slider (4h to 14h) -->
+          <section class="card">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="section-title">Daily Study Target</span>
+              <span id="targetLabel" class="mono" style="font-size:14px;font-weight:800;color:var(--emerald);">${state.settings.dailyTargetHours}h / day</span>
+            </div>
+            <input type="range" min="4" max="14" step="1" value="${state.settings.dailyTargetHours}" oninput="updateTarget(this.value)" />
+            <div class="flex-between mono" style="font-size:10px;color:var(--text-muted);margin-top:4px;">
+              <span>4h</span><span>8h</span><span>10h</span><span>14h</span>
+            </div>
+          </section>
+
+          <!-- Data Management Vault -->
+          <section class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div>
+              <div class="section-title" style="color:#fff;">Data Management</div>
+              <p style="font-size:11px;color:var(--text-muted);margin-top:3px;">100% local storage. Export backups regularly.</p>
+            </div>
+            <div class="grid-2">
+              <button class="btn btn-primary btn-sm" onclick="exportBackup()">Export Backup</button>
+              <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importInput').click()">Import Backup</button>
+            </div>
+            <div class="grid-2">
+              <button class="btn btn-secondary btn-sm" style="color:var(--cyan);border-color:rgba(6,182,212,0.3);" onclick="loadDemoData()">Load Demo Data</button>
+              <button class="btn btn-danger btn-sm" onclick="openResetModal()">Reset All Data</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function render7DayBarSVG() {
+      const days = [];
+      const labels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const s = getDateSubjectSeconds(getDateStr(d));
+        days.push({
+          label: labels[d.getDay()],
+          phy: s.Physics / 3600,
+          chem: s.Chemistry / 3600,
+          bio: s.Biology / 3600,
+          total: (s.Physics + s.Chemistry + s.Biology) / 3600
+        });
+      }
+      const target = state.settings.dailyTargetHours || 10;
+      const maxH = Math.max(target + 2, ...days.map(d => d.total), 6);
+      const W = 340, H = 140, pT = 18, pB = 22, barW = 24;
+      const plotH = H - pT - pB;
+      const mapH = h => (h / maxH) * plotH;
+      const ty = pT + plotH - mapH(target);
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;overflow:visible;">
+          <line x1="6" y1="${ty.toFixed(1)}" x2="${W-6}" y2="${ty.toFixed(1)}" stroke="#10B981" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1" />
+          ${days.map((d, i) => {
+            const x = 18 + i * 46;
+            const hB = mapH(d.bio), hC = mapH(d.chem), hP = mapH(d.phy);
+            const yB = pT + plotH - hB;
+            const yC = yB - hC;
+            const yP = yC - hP;
+            const top = Math.min(yB, yC, yP);
+            return `
+              <rect x="${x}" y="${pT}" width="${barW}" height="${plotH}" rx="6" fill="rgba(255,255,255,0.03)" />
+              ${hB > 0 ? `<rect x="${x}" y="${yB.toFixed(1)}" width="${barW}" height="${hB.toFixed(1)}" rx="3" fill="#10B981" />` : ''}
+              ${hC > 0 ? `<rect x="${x}" y="${yC.toFixed(1)}" width="${barW}" height="${hC.toFixed(1)}" rx="3" fill="#F59E0B" />` : ''}
+              ${hP > 0 ? `<rect x="${x}" y="${yP.toFixed(1)}" width="${barW}" height="${hP.toFixed(1)}" rx="3" fill="#06B6D4" />` : ''}
+              ${d.total > 0 ? `<text x="${x+barW/2}" y="${(top-4).toFixed(1)}" text-anchor="middle" fill="#E2E8F0" font-size="8" font-family="monospace">${d.total.toFixed(1)}h</text>` : ''}
+              <text x="${x+barW/2}" y="${H-5}" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="monospace">${d.label}</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function updateTarget(val) {
+      state.settings.dailyTargetHours = parseInt(val, 10) || 10;
+      saveState();
+      const el = document.getElementById('targetLabel');
+      if (el) el.textContent = `${state.settings.dailyTargetHours}h / day`;
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'shivu-neet2027-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported shivu-neet2027-backup.json', 'success');
+    }
+
+    function handleImportBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (!d || !Array.isArray(d.sessions)) throw new Error('Invalid');
+          state = {
+            settings: { dailyTargetHours: d.settings?.dailyTargetHours || 10 },
+            sessions: d.sessions,
+            timer: { ...DEFAULT_STATE.timer },
+            syllabusDone: d.syllabusDone || {},
+            customTopics: Array.isArray(d.customTopics) ? d.customTopics : [],
+            tests: Array.isArray(d.tests) ? d.tests : []
+          };
+          saveState();
+          renderActiveTab();
+          showToast('Backup restored successfully!', 'success');
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function loadDemoData() {
+      state.sessions = [
+        { id: 'd1', subject: 'Biology', durationSec: 10800, topic: 'Molecular Basis of Inheritance', mcqs: 70, dateStr: getOffsetDate(0), timestamp: Date.now() - 7200000 },
+        { id: 'd2', subject: 'Physics', durationSec: 7200, topic: 'Electrostatics PYQs', mcqs: 40, dateStr: getOffsetDate(0), timestamp: Date.now() - 1800000 },
+        { id: 'd3', subject: 'Chemistry', durationSec: 6300, topic: 'Chemical Kinetics', mcqs: 35, dateStr: getOffsetDate(1), timestamp: Date.now() - 90000000 },
+        { id: 'd4', subject: 'Biology', durationSec: 9000, topic: 'Human Reproduction', mcqs: 55, dateStr: getOffsetDate(1), timestamp: Date.now() - 95000000 },
+        { id: 'd5', subject: 'Physics', durationSec: 10800, topic: 'Current Electricity', mcqs: 48, dateStr: getOffsetDate(2), timestamp: Date.now() - 180000000 },
+        { id: 'd6', subject: 'Chemistry', durationSec: 9600, topic: 'Aldehydes & Ketones', mcqs: 44, dateStr: getOffsetDate(3), timestamp: Date.now() - 260000000 },
+        { id: 'd7', subject: 'Biology', durationSec: 12600, topic: 'Plant Physiology', mcqs: 85, dateStr: getOffsetDate(4), timestamp: Date.now() - 350000000 },
+        { id: 'd8', subject: 'Physics', durationSec: 9000, topic: 'Optics Numericals', mcqs: 38, dateStr: getOffsetDate(5), timestamp: Date.now() - 440000000 },
+        { id: 'd9', subject: 'Chemistry', durationSec: 10200, topic: 'Coordination Compounds', mcqs: 50, dateStr: getOffsetDate(6), timestamp: Date.now() - 520000000 }
+      ];
+      state.syllabusDone = {};
+      DEFAULT_SYLLABUS.slice(0, 46).forEach(ch => { state.syllabusDone[ch.id] = true; });
+      state.tests = [
+        { id: 'dt1', name: 'Minor Test 01', dateStr: getOffsetDate(35), total: 560, subjectWise: true, phy: 125, chem: 135, bio: 300, wrong: 24, notes: 'Revise Physics formulas.' },
+        { id: 'dt2', name: 'Part Test 02', dateStr: getOffsetDate(26), total: 595, subjectWise: true, phy: 135, chem: 145, bio: 315, wrong: 18, notes: 'Better accuracy in Bio.' },
+        { id: 'dt3', name: 'Major Mock 03', dateStr: getOffsetDate(18), total: 628, subjectWise: true, phy: 146, chem: 152, bio: 330, wrong: 13, notes: 'Crossed GMC 620 mark.' },
+        { id: 'dt4', name: 'Full Syllabus 04', dateStr: getOffsetDate(10), total: 655, subjectWise: true, phy: 155, chem: 160, bio: 340, wrong: 9, notes: 'Organic Chem speed improved.' },
+        { id: 'dt5', name: 'AIIMS Pattern 05', dateStr: getOffsetDate(2), total: 682, subjectWise: true, phy: 164, chem: 168, bio: 350, wrong: 5, notes: 'Hit AIIMS 680+ target!' }
+      ];
+      saveState();
+      renderActiveTab();
+      showToast('Demo data loaded!', 'success');
+    }
+
+    function openResetModal() {
+      openModal(`
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <h3 style="font-size:16px;font-weight:800;color:var(--rose);">Reset All Data?</h3>
+          <p style="font-size:12.5px;line-height:1.5;color:var(--text-secondary);">
+            This will permanently clear all study logs, syllabus checkboxes, and mock tests from Shivu. Export a backup first if needed.
+          </p>
+          <div class="grid-2">
+            <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-danger" onclick="confirmReset()">Yes, Reset</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmReset() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      closeModal();
+      renderActiveTab();
+      showToast('All data cleared');
+    }
+
+    /* =========================================================================
+       11. LIVE TICKER, MODALS & TOASTS
+    ========================================================================= */
+    function tickLiveElements() {
+      const now = Date.now();
+      const diff = Math.max(0, NEET_EXAM_TS - now);
+      const days = Math.floor(diff / 86400000);
+      const hrs = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+
+      const dEl = document.getElementById('cdDays');
+      const hEl = document.getElementById('cdHMS');
+      if (dEl) dEl.textContent = days;
+      if (hEl) hEl.textContent = `${hrs}:${mins}:${secs}`;
+
+      if (state.timer.running) {
+        const elapsed = getTimerElapsed();
+        const rEl = document.getElementById('timerReadout');
+        if (rEl) rEl.textContent = formatHMS(elapsed);
+        const ring = document.getElementById('timerRing');
+        if (ring) {
+          const circ = 2 * Math.PI * 98;
+          ring.style.strokeDashoffset = circ - (circ * ((elapsed % 3600) / 3600));
+        }
+      }
+    }
+
+    function openModal(html) {
+      document.getElementById('modalSheet').innerHTML = html;
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+    }
+
+    function handleModalBackdrop(e) {
+      if (e.target.id === 'modalOverlay') closeModal();
+    }
+
+    function showToast(msg, type = '') {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    /* =========================================================================
+       12. BOOTSTRAP
+    ========================================================================= */
+    updateNetworkStatus();
+    renderActiveTab();
+    setInterval(tickLiveElements, 1000);
+  </script>
+</body>
+</html>
+```
